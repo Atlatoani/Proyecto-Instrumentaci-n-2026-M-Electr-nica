@@ -1,0 +1,64 @@
+# Resumen del Diseño e Implementación del Sistema EIS basado en FPGA
+
+Este documento detalla la arquitectura del sistema de Espectroscopía de Impedancia Eléctrica (EIS), explicando el propósito de cada uno de los 9 módulos VHDL desarrollados, así como las decisiones de diseño tomadas y su justificación técnica para garantizar el funcionamiento en la FPGA Cyclone II (Altera DE2).
+
+---
+
+## 1. `clk_gen` (Gestor de Relojes)
+**Propósito:** Generar y distribuir las señales de temporización base para todo el sistema digital y de comunicación.
+**Decisiones de diseño y justificación:**
+*   **Generación de `clk_uart` por división de frecuencia:** Se dividió el reloj de 50 MHz para obtener una frecuencia de 115,207 Hz (~115,200 bps). *Justificación:* Evita el uso de PLL (que consumiría recursos y añadiría *jitter*), y permite que el transmisor UART no necesite contadores de baudios, usando directamente este reloj (1 ciclo = 1 bit).
+*   **Generación de `ce_sample` como pulso (habilitación):** En lugar de generar un reloj lento de 100 kSPS para el ADC, se generó un pulso de 1 ciclo cada 500 ciclos de 50 MHz. *Justificación:* Previene problemas de cruce de dominios de reloj (CDC) y mantiene todo el sistema digital (FSM, Lock-In, DDS) operando síncronamente bajo un solo reloj maestro.
+
+## 2. `dds_lut` (Sintetizador Digital Directo)
+**Propósito:** Generar digitalmente la señal senoidal de excitación y las referencias ortogonales (seno y coseno) para el demodulador.
+**Decisiones de diseño y justificación:**
+*   **Acumulador de fase de 32 bits:** *Justificación:* Proporciona una resolución de frecuencia extremadamente fina (0.0116 Hz), permitiendo ajustar con precisión las frecuencias de barrido (500 Hz a 10 kHz).
+*   **LUT única compartida (256x8 bits):** El seno y el coseno se obtienen de la misma memoria ROM, leyendo la dirección del coseno desplazada 64 posiciones (90°). *Justificación:* Ahorra recursos críticos de memoria M4K en la Cyclone II y garantiza una cuadratura exacta y matemáticamente perfecta entre las referencias.
+
+## 3. `sigma_delta` (Modulador de 1 bit)
+**Propósito:** Convertir las muestras digitales de 8 bits del DDS en un tren de pulsos (bitstream) de 1 bit.
+**Decisiones de diseño y justificación:**
+*   **Modulador de 1.er orden con integrador de 16 bits:** *Justificación:* Es la topología más simple y eficiente para implementar en lógica. Combinado con el filtro RC externo, actúa como un DAC virtual. El integrador de 16 bits evita desbordamientos matemáticos internos.
+*   **Realimentación adaptada a signo (-128 a +127):** *Justificación:* Adapta la matemática interna del modulador para manejar directamente la salida bipolar del DDS, simplificando la etapa analógica externa.
+
+## 4. `spi_master` (Controlador de ADC)
+**Propósito:** Comunicarse con el ADC MCP3008 para adquirir el voltaje del sensor (V_sens) y convertirlo a un valor digital de 10 bits.
+**Decisiones de diseño y justificación:**
+*   **Reloj SPI de 1.56 MHz (divisor de 32):** *Justificación:* El MCP3008 a 3.3V soporta un máximo de ~1.35 MHz. Se eligió esta división para estar justo en el límite seguro de velocidad sin arriesgar corrupción de datos.
+*   **Máquina de estados para generar la trama de 16 bits:** *Justificación:* El MCP3008 requiere enviar 5 bits de configuración (Start, Single-End, Canal) antes de recibir 10 bits de datos. La FSM asegura esta secuencia con precisión y maneja el pin CS (Chip Select) correctamente.
+
+## 5. `lockin_core` (Demodulador Lock-In Digital)
+**Propósito:** Extraer las componentes en fase (I) y cuadratura (Q) de la señal del sensor, eliminando el ruido blanco mediante integración síncrona.
+**Decisiones de diseño y justificación:**
+*   **Resta de offset constante (512):** *Justificación:* El ADC es unipolar (0-1023); al restar 512, la señal se convierte en bipolar centrada en cero, permitiendo multiplicaciones con signo correctas.
+*   **Acumuladores de 32 bits y multiplicadores embebidos:** *Justificación:* Multiplica los 10 bits del ADC por los 8 bits de referencia (usando los bloques DSP del Cyclone II). Los acumuladores de 32 bits son vitales para evitar desbordamientos al sumar miles de muestras (N) en frecuencias bajas.
+*   **No se calcula Z ni el ángulo de fase en hardware:** *Justificación:* Las operaciones trigonométricas y divisiones consumirían valiosos recursos lógicos. El hardware solo suma y multiplica (ultra rápido) y delega la matemática pesada al procesador de la PC.
+
+## 6. `uart_tx` (Transmisor Serial)
+**Propósito:** Transmitir los bytes (caracteres) hacia la computadora a través del puerto serie de la DE2.
+**Decisiones de diseño y justificación:**
+*   **Protocolo 8N1 con reloj síncrono de 1 bit/ciclo:** *Justificación:* Al usar el reloj `clk_uart` directo, el diseño de la FSM es mínimo y robusto. La adición de la señal `busy` es crucial para que el módulo formateador sepa exactamente cuándo terminar de enviar un carácter antes de enviar el siguiente.
+
+## 7. `frame_formatter` (Empaquetador de Datos)
+**Propósito:** Convertir los valores binarios de la medición (frecuencia, N, I, Q) a una cadena de texto ASCII legible (`Freq,N,VI,VQ\n`).
+**Decisiones de diseño y justificación:**
+*   **Algoritmo Double Dabble (Shift-and-Add-3) para Binario a BCD:** *Justificación:* VHDL no tiene una función nativa para convertir números grandes a texto. Este algoritmo puramente lógico (sumas y desplazamientos) ocupa poca área y evita usar divisores en hardware. Permite imprimir números negativos de 32 bits.
+*   **Buffer interno de 64 bytes y formato ASCII:** *Justificación:* Enviar texto plano (ASCII) en lugar de datos binarios crudos facilita enormemente la depuración en la PC (se puede leer con cualquier terminal serial) y simplifica el script de Python, que solo tiene que hacer un `split()` por comas.
+
+## 8. `fsm_sweep` (Máquina de Estados de Barrido)
+**Propósito:** Orquestar cronológicamente el funcionamiento de todo el sistema (iniciar DDS, esperar, leer SPI, disparar Lock-In, enviar por UART).
+**Decisiones de diseño y justificación:**
+*   **Tablas precalculadas (Frecuencias, N y `phase_inc`):** *Justificación:* Calcular la frecuencia o el número de muestras (N) en tiempo de ejecución requeriría divisores que consumen muchos recursos. Al usar una tabla `constant` en VHDL, el hardware solo tiene que "copiar y pegar" el valor según el índice actual, haciendo el barrido instantáneo y determinista.
+*   **Tiempo de estabilización (WAIT_SETTLE):** *Justificación:* Al cambiar de frecuencia, el filtro RC externo y el sensor capacitivo necesitan tiempo para asentarse. El contador interno asegura que el Lock-In no empiece a medir hasta que la señal de excitación sea estable.
+
+## 9. `top_level` (Nivel Superior)
+**Propósito:** Actuar como un "cascarón" que interconecta los 8 módulos anteriores y los enlaza a los pines físicos de la Altera DE2.
+**Decisiones de diseño y justificación:**
+*   **Uso de puertos `inout` para el GPIO:** *Justificación:* El puerto `GPIO_0` en la DE2 tiene pines bidireccionales. Esto permite conectar directamente las salidas del SPI (MOSI, SCLK, CS) y leer la entrada MISO en el mismo bus físico sin crear conflictos de cortocircuito lógico.
+*   **Depuración en hardware (LEDs y 7-segmentos):** *Justificación:* Se reservaron pines para visualizar el estado de la FSM, el estado del UART y la frecuencia actual. Esto es esencial para diagnosticar problemas sin necesidad de conectar un osciloscopio a cada pin.
+
+---
+
+**Nota final sobre la arquitectura distribuida:** 
+La decisión más importante de todo el diseño fue **dividir la carga computacional**. La FPGA (Cyclone II) se encarga estrictamente del tiempo real y la extracción de datos crudos (DDS, SPI, Lock-In I/Q). Todo el procesamiento de alto nivel (calibración Open/Short/Load, ajuste de curvas, trigonometría para obtener Z, y graficación) se delega a la PC mediante Python. Esto permite que un chip de más de 15 años de antigüedad ejecute un analizador de impedancia sin despeinarse.
