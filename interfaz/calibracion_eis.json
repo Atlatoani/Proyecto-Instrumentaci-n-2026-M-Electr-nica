@@ -1,0 +1,89 @@
+{
+    "C_load_ref": 2.2000000000000002e-08,
+    "frecuencias": {
+        "500": {
+            "M_open_re": -3906.081875,
+            "M_open_im": -32014.101875,
+            "M_short_re": 21.171875,
+            "M_short_im": -5.499375,
+            "M_load_re": -15990.086875,
+            "M_load_im": -14228.928125,
+            "Z_std_re": 0.0,
+            "Z_std_im": -14468.631190172304,
+            "range_open": 0,
+            "range_load": 0
+        },
+        "1000": {
+            "M_open_re": -7702.3237500000005,
+            "M_open_im": -31070.81125,
+            "M_short_re": 13.6975,
+            "M_short_im": -15.085,
+            "M_load_re": -13146.105,
+            "M_load_im": -4033.99125,
+            "Z_std_re": 0.0,
+            "Z_std_im": -7234.315595086152,
+            "range_open": 0,
+            "range_load": 0
+        },
+        "2000": {
+            "M_open_re": -14393.8825,
+            "M_open_im": -26873.662500000002,
+            "M_short_re": 55.8775,
+            "M_short_im": -37.885,
+            "M_load_re": -7433.135,
+            "M_load_im": 1252.56,
+            "Z_std_re": 0.0,
+            "Z_std_im": -3617.157797543076,
+            "range_open": 0,
+            "range_load": 0
+        },
+        "4000": {
+            "M_open_re": -22348.185,
+            "M_open_im": -15921.795,
+            "M_short_re": 83.135,
+            "M_short_im": -123.52,
+            "M_load_re": -2702.27,
+            "M_load_im": 2484.5950000000003,
+            "Z_std_re": 0.0,
+            "Z_std_im": -1808.578898771538,
+            "range_open": 0,
+            "range_load": 0
+        },
+        "5000": {
+            "M_open_re": -23915.3375,
+            "M_open_im": -10301.575,
+            "M_short_re": 99.5125,
+            "M_short_im": -205.15,
+            "M_load_re": -1539.0500000000002,
+            "M_load_im": 2318.6625,
+            "Z_std_re": 0.0,
+            "Z_std_im": -1446.86311901723,
+            "range_open": 0,
+            "range_load": 0
+        },
+        "8000": {
+            "M_open_re": -21996.93,
+            "M_open_im": 4375.78,
+            "M_short_re": -42.550000000000004,
+            "M_short_im": -284.77,
+            "M_load_re": 6.96,
+            "M_load_im": 1404.32,
+            "Z_std_re": 0.0,
+            "Z_std_im": -904.289449385769,
+            "range_open": 0,
+            "range_load": 0
+        },
+        "10000": {
+            "M_open_re": -17088.95,
+            "M_open_im": 10667.8875,
+            "M_short_re": -168.32500000000002,
+            "M_short_im": -215.5625,
+            "M_load_re": 352.2375,
+            "M_load_im": 894.6875,
+            "Z_std_re": 0.0,
+            "Z_std_im": -723.431559508615,
+            "range_open": 0,
+            "range_load": 0
+        }
+    }
+}
