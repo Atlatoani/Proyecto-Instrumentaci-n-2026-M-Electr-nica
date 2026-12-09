@@ -1,0 +1,35 @@
+
+State Machine - |top_level|fsm_sweep:U_FSM|state
+Name state.DONE_STATE state.NEXT_FREQ state.WAIT_FMT_CLEAR state.SEND_DATA state.ACQUIRE state.WAIT_SETTLE state.SET_FREQ state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 0 
+state.SET_FREQ 0 0 0 0 0 0 1 1 
+state.WAIT_SETTLE 0 0 0 0 0 1 0 1 
+state.ACQUIRE 0 0 0 0 1 0 0 1 
+state.SEND_DATA 0 0 0 1 0 0 0 1 
+state.WAIT_FMT_CLEAR 0 0 1 0 0 0 0 1 
+state.NEXT_FREQ 0 1 0 0 0 0 0 1 
+state.DONE_STATE 1 0 0 0 0 0 0 1 
+
+State Machine - |top_level|uart_tx:U_UART|state
+Name state.STOP state.S_DATA state.START state.IDLE 
+state.IDLE 0 0 0 0 
+state.START 0 0 1 1 
+state.S_DATA 0 1 0 1 
+state.STOP 1 0 0 1 
+
+State Machine - |top_level|frame_formatter:U_FORMATTER|state
+Name state.DONE_STATE state.WAIT_FINISH state.WAIT_ACK state.SEND state.BUILD state.IDLE 
+state.IDLE 0 0 0 0 0 0 
+state.BUILD 0 0 0 0 1 1 
+state.SEND 0 0 0 1 0 1 
+state.WAIT_ACK 0 0 1 0 0 1 
+state.WAIT_FINISH 0 1 0 0 0 1 
+state.DONE_STATE 1 0 0 0 0 1 
+
+State Machine - |top_level|spi_master:U_SPI|state
+Name state.DONE state.DEASSERT_CS state.TRANSFER state.ASSERT_CS state.IDLE 
+state.IDLE 0 0 0 0 0 
+state.ASSERT_CS 0 0 0 1 1 
+state.TRANSFER 0 0 1 0 1 
+state.DEASSERT_CS 0 1 0 0 1 
+state.DONE 1 0 0 0 1 
