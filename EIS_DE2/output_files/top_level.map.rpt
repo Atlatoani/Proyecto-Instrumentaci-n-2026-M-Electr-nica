@@ -1,0 +1,984 @@
+Analysis & Synthesis report for top_level
+Mon Dec 07 12:25:06 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |top_level|fsm_sweep:U_FSM|state
+ 10. State Machine - |top_level|uart_tx:U_UART|state
+ 11. State Machine - |top_level|frame_formatter:U_FORMATTER|state
+ 12. State Machine - |top_level|spi_master:U_SPI|state
+ 13. Registers Removed During Synthesis
+ 14. Removed Registers Triggering Further Register Optimizations
+ 15. General Register Statistics
+ 16. Inverted Register Statistics
+ 17. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 18. Parameter Settings for User Entity Instance: clk_gen:U_CLK
+ 19. Parameter Settings for User Entity Instance: dds_lut:U_DDS
+ 20. Parameter Settings for User Entity Instance: spi_master:U_SPI
+ 21. Parameter Settings for Inferred Entity Instance: lockin_core:U_LOCKIN|lpm_mult:Mult1
+ 22. Parameter Settings for Inferred Entity Instance: lockin_core:U_LOCKIN|lpm_mult:Mult0
+ 23. lpm_mult Parameter Settings by Entity Instance
+ 24. Port Connectivity Checks: "fsm_sweep:U_FSM"
+ 25. Port Connectivity Checks: "frame_formatter:U_FORMATTER"
+ 26. Port Connectivity Checks: "spi_master:U_SPI"
+ 27. Elapsed Time Per Partition
+ 28. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Dec 07 12:25:05 2026           ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; top_level                                       ;
+; Top-level Entity Name              ; top_level                                       ;
+; Family                             ; Cyclone II                                      ;
+; Total logic elements               ; 16,671                                          ;
+;     Total combinational functions  ; 16,646                                          ;
+;     Dedicated logic registers      ; 760                                             ;
+; Total registers                    ; 760                                             ;
+; Total pins                         ; 74                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 4                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP2C35F672C6       ;                    ;
+; Top-level entity name                                                      ; top_level          ; top_level          ;
+; Family name                                                                ; Cyclone II         ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; Off                ; Off                ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 8      ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                        ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                                    ; Library ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------------------------------+---------+
+; uart_tx.vhd                      ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/uart_tx.vhd         ;         ;
+; top_level.vhd                    ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/top_level.vhd       ;         ;
+; spi_master.vhd                   ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/spi_master.vhd      ;         ;
+; sigma_delta.vhd                  ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/sigma_delta.vhd     ;         ;
+; lockin_core.vhd                  ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/lockin_core.vhd     ;         ;
+; fsm_sweep.vhd                    ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/fsm_sweep.vhd       ;         ;
+; frame_formatter.vhd              ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/frame_formatter.vhd ;         ;
+; dds_lut.vhd                      ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/dds_lut.vhd         ;         ;
+; clk_gen.vhd                      ; yes             ; User VHDL File               ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/clk_gen.vhd         ;         ;
+; lpm_mult.tdf                     ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/lpm_mult.tdf                                                  ;         ;
+; aglobal130.inc                   ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/aglobal130.inc                                                ;         ;
+; lpm_add_sub.inc                  ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/lpm_add_sub.inc                                               ;         ;
+; multcore.inc                     ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/multcore.inc                                                  ;         ;
+; bypassff.inc                     ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/bypassff.inc                                                  ;         ;
+; altshift.inc                     ; yes             ; Megafunction                 ; c:/altera/13.0sp1/quartus/libraries/megafunctions/altshift.inc                                                  ;         ;
+; db/mult_10t.tdf                  ; yes             ; Auto-Generated Megafunction  ; D:/OneDrive - Instituto Politecnico Nacional/Desktop/INAOE/Instrumentacion/Proyecto/EIS_DE2/db/mult_10t.tdf     ;         ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                            ;
++---------------------------------------------+--------------------------+
+; Resource                                    ; Usage                    ;
++---------------------------------------------+--------------------------+
+; Estimated Total logic elements              ; 16,671                   ;
+;                                             ;                          ;
+; Total combinational functions               ; 16646                    ;
+; Logic element usage by number of LUT inputs ;                          ;
+;     -- 4 input functions                    ; 13679                    ;
+;     -- 3 input functions                    ; 2322                     ;
+;     -- <=2 input functions                  ; 645                      ;
+;                                             ;                          ;
+; Logic elements by mode                      ;                          ;
+;     -- normal mode                          ; 16243                    ;
+;     -- arithmetic mode                      ; 403                      ;
+;                                             ;                          ;
+; Total registers                             ; 760                      ;
+;     -- Dedicated logic registers            ; 760                      ;
+;     -- I/O registers                        ; 0                        ;
+;                                             ;                          ;
+; I/O pins                                    ; 74                       ;
+; Embedded Multiplier 9-bit elements          ; 4                        ;
+; Maximum fan-out node                        ; clk_gen:U_CLK|clk_uart_i ;
+; Maximum fan-out                             ; 426                      ;
+; Total fan-out                               ; 65505                    ;
+; Average fan-out                             ; 3.75                     ;
++---------------------------------------------+--------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                    ;
++------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node         ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                    ; Library Name ;
++------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------+--------------+
+; |top_level                         ; 16646 (10)        ; 760 (0)      ; 0           ; 4            ; 0       ; 2         ; 74   ; 0            ; |top_level                                                             ; work         ;
+;    |clk_gen:U_CLK|                 ; 33 (33)           ; 17 (17)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|clk_gen:U_CLK                                               ; work         ;
+;    |dds_lut:U_DDS|                 ; 284 (284)         ; 48 (48)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|dds_lut:U_DDS                                               ; work         ;
+;    |frame_formatter:U_FORMATTER|   ; 15960 (15960)     ; 410 (410)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|frame_formatter:U_FORMATTER                                 ; work         ;
+;    |fsm_sweep:U_FSM|               ; 101 (101)         ; 67 (67)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|fsm_sweep:U_FSM                                             ; work         ;
+;    |lockin_core:U_LOCKIN|          ; 165 (165)         ; 145 (145)    ; 0           ; 4            ; 0       ; 2         ; 0    ; 0            ; |top_level|lockin_core:U_LOCKIN                                        ; work         ;
+;       |lpm_mult:Mult0|             ; 0 (0)             ; 0 (0)        ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |top_level|lockin_core:U_LOCKIN|lpm_mult:Mult0                         ; work         ;
+;          |mult_10t:auto_generated| ; 0 (0)             ; 0 (0)        ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |top_level|lockin_core:U_LOCKIN|lpm_mult:Mult0|mult_10t:auto_generated ; work         ;
+;       |lpm_mult:Mult1|             ; 0 (0)             ; 0 (0)        ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |top_level|lockin_core:U_LOCKIN|lpm_mult:Mult1                         ; work         ;
+;          |mult_10t:auto_generated| ; 0 (0)             ; 0 (0)        ; 0           ; 2            ; 0       ; 1         ; 0    ; 0            ; |top_level|lockin_core:U_LOCKIN|lpm_mult:Mult1|mult_10t:auto_generated ; work         ;
+;    |sigma_delta:U_SIGMA|           ; 33 (33)           ; 17 (17)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|sigma_delta:U_SIGMA                                         ; work         ;
+;    |spi_master:U_SPI|              ; 39 (39)           ; 41 (41)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|spi_master:U_SPI                                            ; work         ;
+;    |uart_tx:U_UART|                ; 21 (21)           ; 15 (15)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |top_level|uart_tx:U_UART                                              ; work         ;
++------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary        ;
++---------------------------------------+-------------+
+; Statistic                             ; Number Used ;
++---------------------------------------+-------------+
+; Simple Multipliers (9-bit)            ; 0           ;
+; Simple Multipliers (18-bit)           ; 2           ;
+; Embedded Multiplier Blocks            ; --          ;
+; Embedded Multiplier 9-bit elements    ; 4           ;
+; Signed Embedded Multipliers           ; 2           ;
+; Unsigned Embedded Multipliers         ; 0           ;
+; Mixed Sign Embedded Multipliers       ; 0           ;
+; Variable Sign Embedded Multipliers    ; 0           ;
+; Dedicated Input Shift Register Chains ; 0           ;
++---------------------------------------+-------------+
+Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top_level|fsm_sweep:U_FSM|state                                                                                                                     ;
++----------------------+------------------+-----------------+----------------------+-----------------+---------------+-------------------+----------------+------------+
+; Name                 ; state.DONE_STATE ; state.NEXT_FREQ ; state.WAIT_FMT_CLEAR ; state.SEND_DATA ; state.ACQUIRE ; state.WAIT_SETTLE ; state.SET_FREQ ; state.IDLE ;
++----------------------+------------------+-----------------+----------------------+-----------------+---------------+-------------------+----------------+------------+
+; state.IDLE           ; 0                ; 0               ; 0                    ; 0               ; 0             ; 0                 ; 0              ; 0          ;
+; state.SET_FREQ       ; 0                ; 0               ; 0                    ; 0               ; 0             ; 0                 ; 1              ; 1          ;
+; state.WAIT_SETTLE    ; 0                ; 0               ; 0                    ; 0               ; 0             ; 1                 ; 0              ; 1          ;
+; state.ACQUIRE        ; 0                ; 0               ; 0                    ; 0               ; 1             ; 0                 ; 0              ; 1          ;
+; state.SEND_DATA      ; 0                ; 0               ; 0                    ; 1               ; 0             ; 0                 ; 0              ; 1          ;
+; state.WAIT_FMT_CLEAR ; 0                ; 0               ; 1                    ; 0               ; 0             ; 0                 ; 0              ; 1          ;
+; state.NEXT_FREQ      ; 0                ; 1               ; 0                    ; 0               ; 0             ; 0                 ; 0              ; 1          ;
+; state.DONE_STATE     ; 1                ; 0               ; 0                    ; 0               ; 0             ; 0                 ; 0              ; 1          ;
++----------------------+------------------+-----------------+----------------------+-----------------+---------------+-------------------+----------------+------------+
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------+
+; State Machine - |top_level|uart_tx:U_UART|state                     ;
++--------------+------------+--------------+-------------+------------+
+; Name         ; state.STOP ; state.S_DATA ; state.START ; state.IDLE ;
++--------------+------------+--------------+-------------+------------+
+; state.IDLE   ; 0          ; 0            ; 0           ; 0          ;
+; state.START  ; 0          ; 0            ; 1           ; 1          ;
+; state.S_DATA ; 0          ; 1            ; 0           ; 1          ;
+; state.STOP   ; 1          ; 0            ; 0           ; 1          ;
++--------------+------------+--------------+-------------+------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top_level|frame_formatter:U_FORMATTER|state                                                      ;
++-------------------+------------------+-------------------+----------------+------------+-------------+------------+
+; Name              ; state.DONE_STATE ; state.WAIT_FINISH ; state.WAIT_ACK ; state.SEND ; state.BUILD ; state.IDLE ;
++-------------------+------------------+-------------------+----------------+------------+-------------+------------+
+; state.IDLE        ; 0                ; 0                 ; 0              ; 0          ; 0           ; 0          ;
+; state.BUILD       ; 0                ; 0                 ; 0              ; 0          ; 1           ; 1          ;
+; state.SEND        ; 0                ; 0                 ; 0              ; 1          ; 0           ; 1          ;
+; state.WAIT_ACK    ; 0                ; 0                 ; 1              ; 0          ; 0           ; 1          ;
+; state.WAIT_FINISH ; 0                ; 1                 ; 0              ; 0          ; 0           ; 1          ;
+; state.DONE_STATE  ; 1                ; 0                 ; 0              ; 0          ; 0           ; 1          ;
++-------------------+------------------+-------------------+----------------+------------+-------------+------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------+
+; State Machine - |top_level|spi_master:U_SPI|state                                                  ;
++-------------------+------------+-------------------+----------------+-----------------+------------+
+; Name              ; state.DONE ; state.DEASSERT_CS ; state.TRANSFER ; state.ASSERT_CS ; state.IDLE ;
++-------------------+------------+-------------------+----------------+-----------------+------------+
+; state.IDLE        ; 0          ; 0                 ; 0              ; 0               ; 0          ;
+; state.ASSERT_CS   ; 0          ; 0                 ; 0              ; 1               ; 1          ;
+; state.TRANSFER    ; 0          ; 0                 ; 1              ; 0               ; 1          ;
+; state.DEASSERT_CS ; 0          ; 1                 ; 0              ; 0               ; 1          ;
+; state.DONE        ; 1          ; 0                 ; 0              ; 0               ; 1          ;
++-------------------+------------+-------------------+----------------+-----------------+------------+
+
+
++---------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                    ;
++-------------------------------------------+-------------------------------------------+
+; Register name                             ; Reason for Removal                        ;
++-------------------------------------------+-------------------------------------------+
+; fsm_sweep:U_FSM|phase_inc[20..31]         ; Stuck at GND due to stuck port data_in    ;
+; fsm_sweep:U_FSM|lockin_N[0..2,12..15]     ; Stuck at GND due to stuck port data_in    ;
+; fsm_sweep:U_FSM|f_idx[0,1,14,15]          ; Stuck at GND due to stuck port data_in    ;
+; fsm_sweep:U_FSM|phase_inc[5]              ; Merged with fsm_sweep:U_FSM|phase_inc[18] ;
+; fsm_sweep:U_FSM|f_idx[10]                 ; Merged with fsm_sweep:U_FSM|phase_inc[12] ;
+; fsm_sweep:U_FSM|phase_inc[0]              ; Merged with fsm_sweep:U_FSM|phase_inc[11] ;
+; fsm_sweep:U_FSM|f_idx[9]                  ; Merged with fsm_sweep:U_FSM|phase_inc[11] ;
+; fsm_sweep:U_FSM|f_idx[6]                  ; Merged with fsm_sweep:U_FSM|phase_inc[1]  ;
+; fsm_sweep:U_FSM|f_idx[2]                  ; Merged with fsm_sweep:U_FSM|lockin_N[11]  ;
+; frame_formatter:U_FORMATTER|tx_buf[5][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[6][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[5][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[6][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[32][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[33][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[34][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[35][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[36][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[37][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[38][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[39][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[40][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[41][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[42][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[43][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[44][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[45][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[46][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[47][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[48][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[49][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[50][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[51][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[52][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[53][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[54][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[55][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[56][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[57][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[58][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[59][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[60][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[61][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[62][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[63][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[32][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[33][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[34][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[35][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[36][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[37][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[38][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[39][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[40][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[41][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[42][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[43][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[44][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[45][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[46][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[47][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[48][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[49][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[50][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[51][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[52][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[53][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[54][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[55][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[56][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[57][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[58][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[59][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[60][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[61][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[62][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[63][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[16][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[17][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[18][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[19][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[20][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[21][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[22][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[23][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[24][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[25][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[26][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[27][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[28][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[29][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[30][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[31][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[16][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[17][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[18][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[19][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[20][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[21][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[22][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[23][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[24][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[25][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[26][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[27][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[28][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[29][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[30][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[31][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[0][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[1][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[2][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[3][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[4][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[8][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[9][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[10][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[11][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[12][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[13][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[14][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[15][6] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[0][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[1][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[2][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[3][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[4][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[8][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[9][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[10][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[11][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[12][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[13][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[14][7] ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[15][7] ; Stuck at GND due to stuck port data_in    ;
+; spi_master:U_SPI|tx_reg[0..13]            ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[7][6]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_buf[7][7]  ; Stuck at GND due to stuck port data_in    ;
+; frame_formatter:U_FORMATTER|tx_data[6,7]  ; Stuck at GND due to stuck port data_in    ;
+; clk_gen:U_CLK|sample_cnt[0]               ; Merged with spi_master:U_SPI|clk_cnt[0]   ;
+; clk_gen:U_CLK|sample_cnt[1]               ; Merged with spi_master:U_SPI|clk_cnt[1]   ;
+; uart_tx:U_UART|shift_reg[6,7]             ; Stuck at GND due to stuck port data_in    ;
+; Total Number of Removed Registers = 177   ;                                           ;
++-------------------------------------------+-------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                                ;
++------------------------------------------+---------------------------+-------------------------------------------------------------------------------------+
+; Register name                            ; Reason for Removal        ; Registers Removed due to This Register                                              ;
++------------------------------------------+---------------------------+-------------------------------------------------------------------------------------+
+; spi_master:U_SPI|tx_reg[0]               ; Stuck at GND              ; spi_master:U_SPI|tx_reg[1], spi_master:U_SPI|tx_reg[2], spi_master:U_SPI|tx_reg[3], ;
+;                                          ; due to stuck port data_in ; spi_master:U_SPI|tx_reg[4], spi_master:U_SPI|tx_reg[5], spi_master:U_SPI|tx_reg[6], ;
+;                                          ;                           ; spi_master:U_SPI|tx_reg[7], spi_master:U_SPI|tx_reg[8], spi_master:U_SPI|tx_reg[9], ;
+;                                          ;                           ; spi_master:U_SPI|tx_reg[10], spi_master:U_SPI|tx_reg[11],                           ;
+;                                          ;                           ; spi_master:U_SPI|tx_reg[12], spi_master:U_SPI|tx_reg[13]                            ;
+; frame_formatter:U_FORMATTER|tx_buf[5][6] ; Stuck at GND              ; frame_formatter:U_FORMATTER|tx_data[6], uart_tx:U_UART|shift_reg[6]                 ;
+;                                          ; due to stuck port data_in ;                                                                                     ;
+; frame_formatter:U_FORMATTER|tx_buf[5][7] ; Stuck at GND              ; frame_formatter:U_FORMATTER|tx_data[7], uart_tx:U_UART|shift_reg[7]                 ;
+;                                          ; due to stuck port data_in ;                                                                                     ;
++------------------------------------------+---------------------------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 760   ;
+; Number of registers using Synchronous Clear  ; 25    ;
+; Number of registers using Synchronous Load   ; 6     ;
+; Number of registers using Asynchronous Clear ; 348   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 620   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; uart_tx:U_UART|tx_reg                  ; 2       ;
+; spi_master:U_SPI|cs_reg                ; 2       ;
+; Total number of inverted registers = 2 ;         ;
++----------------------------------------+---------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------+
+; 4:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; Yes        ; |top_level|uart_tx:U_UART|shift_reg[2]               ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 3 LEs                ; 6 LEs                  ; Yes        ; |top_level|fsm_sweep:U_FSM|current_idx[0]            ;
+; 64:1               ; 8 bits    ; 336 LEs       ; 336 LEs              ; 0 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_data[7]    ;
+; 7:1                ; 5 bits    ; 20 LEs        ; 5 LEs                ; 15 LEs                 ; Yes        ; |top_level|spi_master:U_SPI|bit_cnt[0]               ;
+; 9:1                ; 15 bits   ; 90 LEs        ; 15 LEs               ; 75 LEs                 ; Yes        ; |top_level|spi_master:U_SPI|tx_reg[6]                ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[63][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[63][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[62][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[62][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[61][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[61][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[60][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[60][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[59][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[59][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[58][4] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[58][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[57][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[57][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[56][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[56][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[55][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[55][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[54][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[54][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[53][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[53][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[52][4] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[52][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[51][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[51][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[50][4] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[50][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[49][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[49][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[48][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[48][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[47][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[47][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[46][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[46][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[45][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[45][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[44][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[44][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[43][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[43][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[42][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[42][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[41][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[41][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[40][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[40][2] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[39][6] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[39][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[38][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[38][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[37][4] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[37][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[36][6] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[36][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[35][6] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[35][3] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[34][7] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[34][1] ;
+; 27:1               ; 4 bits    ; 72 LEs        ; 44 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[33][5] ;
+; 27:1               ; 3 bits    ; 54 LEs        ; 48 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[33][3] ;
+; 29:1               ; 4 bits    ; 76 LEs        ; 44 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[32][4] ;
+; 29:1               ; 3 bits    ; 57 LEs        ; 48 LEs               ; 9 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[32][3] ;
+; 31:1               ; 3 bits    ; 60 LEs        ; 6 LEs                ; 54 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[4][7]  ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[7][7]  ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[7][1]  ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[0][5]  ;
+; 31:1               ; 3 bits    ; 60 LEs        ; 6 LEs                ; 54 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[1][7]  ;
+; 31:1               ; 3 bits    ; 60 LEs        ; 6 LEs                ; 54 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[2][6]  ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[12][7] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[13][7] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[14][7] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[15][5] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[8][6]  ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[9][5]  ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[10][4] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 52 LEs               ; 28 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[11][6] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[20][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[20][2] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[21][7] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[21][2] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[22][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[22][2] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[23][5] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[23][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[16][5] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[16][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[17][4] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[17][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[18][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[18][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[19][5] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[19][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[28][5] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[28][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[29][7] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[29][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[30][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[30][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[31][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[31][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[24][5] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[24][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[25][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[25][1] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[26][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[26][2] ;
+; 31:1               ; 4 bits    ; 80 LEs        ; 48 LEs               ; 32 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[27][6] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[27][2] ;
+; 31:1               ; 3 bits    ; 60 LEs        ; 3 LEs                ; 57 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[5][6]  ;
+; 31:1               ; 3 bits    ; 60 LEs        ; 3 LEs                ; 57 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[6][6]  ;
+; 31:1               ; 3 bits    ; 60 LEs        ; 6 LEs                ; 54 LEs                 ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[3][5]  ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[8][1]  ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[9][2]  ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[10][2] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[11][2] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[12][2] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[13][2] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[14][2] ;
+; 31:1               ; 2 bits    ; 40 LEs        ; 36 LEs               ; 4 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[15][2] ;
+; 36:1               ; 2 bits    ; 48 LEs        ; 40 LEs               ; 8 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[4][2]  ;
+; 35:1               ; 2 bits    ; 46 LEs        ; 40 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[3][2]  ;
+; 35:1               ; 2 bits    ; 46 LEs        ; 40 LEs               ; 6 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[1][1]  ;
+; 36:1               ; 2 bits    ; 48 LEs        ; 40 LEs               ; 8 LEs                  ; Yes        ; |top_level|frame_formatter:U_FORMATTER|tx_buf[2][1]  ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |top_level|frame_formatter:U_FORMATTER|idx           ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; No         ; |top_level|frame_formatter:U_FORMATTER|tx_buf        ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; No         ; |top_level|frame_formatter:U_FORMATTER|tx_buf        ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; No         ; |top_level|uart_tx:U_UART|Selector10                 ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; No         ; |top_level|frame_formatter:U_FORMATTER|tx_buf        ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; No         ; |top_level|frame_formatter:U_FORMATTER|Selector5     ;
+; 11:1               ; 5 bits    ; 35 LEs        ; 20 LEs               ; 15 LEs                 ; No         ; |top_level|spi_master:U_SPI|Selector28               ;
+; 13:1               ; 5 bits    ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; No         ; |top_level|fsm_sweep:U_FSM|Selector10                ;
+; 14:1               ; 2 bits    ; 18 LEs        ; 6 LEs                ; 12 LEs                 ; No         ; |top_level|fsm_sweep:U_FSM|Selector12                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------+
+
+
++------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: clk_gen:U_CLK ;
++----------------+-------+-----------------------------------+
+; Parameter Name ; Value ; Type                              ;
++----------------+-------+-----------------------------------+
+; sample_div     ; 500   ; Signed Integer                    ;
+; uart_toggle    ; 217   ; Signed Integer                    ;
++----------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: dds_lut:U_DDS ;
++----------------+-------+-----------------------------------+
+; Parameter Name ; Value ; Type                              ;
++----------------+-------+-----------------------------------+
+; phase_width    ; 32    ; Signed Integer                    ;
+; addr_width     ; 8     ; Signed Integer                    ;
+; data_width     ; 8     ; Signed Integer                    ;
++----------------+-------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: spi_master:U_SPI ;
++----------------+-------+--------------------------------------+
+; Parameter Name ; Value ; Type                                 ;
++----------------+-------+--------------------------------------+
+; clk_div        ; 32    ; Signed Integer                       ;
++----------------+-------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lockin_core:U_LOCKIN|lpm_mult:Mult1 ;
++------------------------------------------------+------------+------------------------+
+; Parameter Name                                 ; Value      ; Type                   ;
++------------------------------------------------+------------+------------------------+
+; AUTO_CARRY_CHAINS                              ; ON         ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS                           ; OFF        ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS                            ; ON         ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF        ; IGNORE_CASCADE         ;
+; LPM_WIDTHA                                     ; 10         ; Untyped                ;
+; LPM_WIDTHB                                     ; 8          ; Untyped                ;
+; LPM_WIDTHP                                     ; 18         ; Untyped                ;
+; LPM_WIDTHR                                     ; 18         ; Untyped                ;
+; LPM_WIDTHS                                     ; 1          ; Untyped                ;
+; LPM_REPRESENTATION                             ; SIGNED     ; Untyped                ;
+; LPM_PIPELINE                                   ; 0          ; Untyped                ;
+; LATENCY                                        ; 0          ; Untyped                ;
+; INPUT_A_IS_CONSTANT                            ; NO         ; Untyped                ;
+; INPUT_B_IS_CONSTANT                            ; NO         ; Untyped                ;
+; USE_EAB                                        ; OFF        ; Untyped                ;
+; MAXIMIZE_SPEED                                 ; 6          ; Untyped                ;
+; DEVICE_FAMILY                                  ; Cyclone II ; Untyped                ;
+; CARRY_CHAIN                                    ; MANUAL     ; Untyped                ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT        ; TECH_MAPPER_APEX20K    ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO       ; Untyped                ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0          ; Untyped                ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0          ; Untyped                ;
+; CBXI_PARAMETER                                 ; mult_10t   ; Untyped                ;
+; INPUT_A_FIXED_VALUE                            ; Bx         ; Untyped                ;
+; INPUT_B_FIXED_VALUE                            ; Bx         ; Untyped                ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF        ; Untyped                ;
++------------------------------------------------+------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lockin_core:U_LOCKIN|lpm_mult:Mult0 ;
++------------------------------------------------+------------+------------------------+
+; Parameter Name                                 ; Value      ; Type                   ;
++------------------------------------------------+------------+------------------------+
+; AUTO_CARRY_CHAINS                              ; ON         ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS                           ; OFF        ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS                            ; ON         ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF        ; IGNORE_CASCADE         ;
+; LPM_WIDTHA                                     ; 10         ; Untyped                ;
+; LPM_WIDTHB                                     ; 8          ; Untyped                ;
+; LPM_WIDTHP                                     ; 18         ; Untyped                ;
+; LPM_WIDTHR                                     ; 18         ; Untyped                ;
+; LPM_WIDTHS                                     ; 1          ; Untyped                ;
+; LPM_REPRESENTATION                             ; SIGNED     ; Untyped                ;
+; LPM_PIPELINE                                   ; 0          ; Untyped                ;
+; LATENCY                                        ; 0          ; Untyped                ;
+; INPUT_A_IS_CONSTANT                            ; NO         ; Untyped                ;
+; INPUT_B_IS_CONSTANT                            ; NO         ; Untyped                ;
+; USE_EAB                                        ; OFF        ; Untyped                ;
+; MAXIMIZE_SPEED                                 ; 6          ; Untyped                ;
+; DEVICE_FAMILY                                  ; Cyclone II ; Untyped                ;
+; CARRY_CHAIN                                    ; MANUAL     ; Untyped                ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT        ; TECH_MAPPER_APEX20K    ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO       ; Untyped                ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0          ; Untyped                ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0          ; Untyped                ;
+; CBXI_PARAMETER                                 ; mult_10t   ; Untyped                ;
+; INPUT_A_FIXED_VALUE                            ; Bx         ; Untyped                ;
+; INPUT_B_FIXED_VALUE                            ; Bx         ; Untyped                ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF        ; Untyped                ;
++------------------------------------------------+------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                              ;
++---------------------------------------+-------------------------------------+
+; Name                                  ; Value                               ;
++---------------------------------------+-------------------------------------+
+; Number of entity instances            ; 2                                   ;
+; Entity Instance                       ; lockin_core:U_LOCKIN|lpm_mult:Mult1 ;
+;     -- LPM_WIDTHA                     ; 10                                  ;
+;     -- LPM_WIDTHB                     ; 8                                   ;
+;     -- LPM_WIDTHP                     ; 18                                  ;
+;     -- LPM_REPRESENTATION             ; SIGNED                              ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                  ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                  ;
+;     -- USE_EAB                        ; OFF                                 ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                  ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                  ;
+; Entity Instance                       ; lockin_core:U_LOCKIN|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 10                                  ;
+;     -- LPM_WIDTHB                     ; 8                                   ;
+;     -- LPM_WIDTHP                     ; 18                                  ;
+;     -- LPM_REPRESENTATION             ; SIGNED                              ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                  ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                  ;
+;     -- USE_EAB                        ; OFF                                 ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                  ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                  ;
++---------------------------------------+-------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "fsm_sweep:U_FSM"                                                                            ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port         ; Type   ; Severity ; Details                                                                             ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; lockin_start ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "frame_formatter:U_FORMATTER"                                                        ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------+
+; Port Connectivity Checks: "spi_master:U_SPI" ;
++---------+-------+----------+-----------------+
+; Port    ; Type  ; Severity ; Details         ;
++---------+-------+----------+-----------------+
+; channel ; Input ; Info     ; Stuck at GND    ;
++---------+-------+----------+-----------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:05:29     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Mon Dec 07 12:19:31 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off EIS_DE2 -c top_level
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 2 design units, including 1 entities, in source file uart_tx.vhd
+    Info (12022): Found design unit 1: uart_tx-rtl
+    Info (12023): Found entity 1: uart_tx
+Info (12021): Found 2 design units, including 1 entities, in source file top_level.vhd
+    Info (12022): Found design unit 1: top_level-structural
+    Info (12023): Found entity 1: top_level
+Info (12021): Found 2 design units, including 1 entities, in source file spi_master.vhd
+    Info (12022): Found design unit 1: spi_master-rtl
+    Info (12023): Found entity 1: spi_master
+Info (12021): Found 2 design units, including 1 entities, in source file sigma_delta.vhd
+    Info (12022): Found design unit 1: sigma_delta-rtl
+    Info (12023): Found entity 1: sigma_delta
+Info (12021): Found 2 design units, including 1 entities, in source file lockin_core.vhd
+    Info (12022): Found design unit 1: lockin_core-rtl
+    Info (12023): Found entity 1: lockin_core
+Info (12021): Found 2 design units, including 1 entities, in source file fsm_sweep.vhd
+    Info (12022): Found design unit 1: fsm_sweep-rtl
+    Info (12023): Found entity 1: fsm_sweep
+Info (12021): Found 2 design units, including 1 entities, in source file frame_formatter.vhd
+    Info (12022): Found design unit 1: frame_formatter-rtl
+    Info (12023): Found entity 1: frame_formatter
+Info (12021): Found 2 design units, including 1 entities, in source file dds_lut.vhd
+    Info (12022): Found design unit 1: dds_lut-rtl
+    Info (12023): Found entity 1: dds_lut
+Info (12021): Found 2 design units, including 1 entities, in source file clk_gen.vhd
+    Info (12022): Found design unit 1: clk_gen-rtl
+    Info (12023): Found entity 1: clk_gen
+Info (12127): Elaborating entity "top_level" for the top level hierarchy
+Warning (10873): Using initial value X (don't care) for net "LEDR[17..3]" at top_level.vhd(16)
+Info (12128): Elaborating entity "clk_gen" for hierarchy "clk_gen:U_CLK"
+Info (12128): Elaborating entity "dds_lut" for hierarchy "dds_lut:U_DDS"
+Warning (10542): VHDL Variable Declaration warning at math_real.vhd(3004): used initial value expression for variable "NEGATIVE" because variable was never assigned a value
+Info (12128): Elaborating entity "sigma_delta" for hierarchy "sigma_delta:U_SIGMA"
+Info (12128): Elaborating entity "spi_master" for hierarchy "spi_master:U_SPI"
+Info (12128): Elaborating entity "lockin_core" for hierarchy "lockin_core:U_LOCKIN"
+Info (12128): Elaborating entity "frame_formatter" for hierarchy "frame_formatter:U_FORMATTER"
+Warning (10027): Verilog HDL or VHDL warning at the frame_formatter.vhd(99): index expression is not wide enough to address all of the elements in the array
+Info (12128): Elaborating entity "uart_tx" for hierarchy "uart_tx:U_UART"
+Info (12128): Elaborating entity "fsm_sweep" for hierarchy "fsm_sweep:U_FSM"
+Info (278001): Inferred 2 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "lockin_core:U_LOCKIN|Mult1"
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "lockin_core:U_LOCKIN|Mult0"
+Info (12130): Elaborated megafunction instantiation "lockin_core:U_LOCKIN|lpm_mult:Mult1"
+Info (12133): Instantiated megafunction "lockin_core:U_LOCKIN|lpm_mult:Mult1" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHA" = "10"
+    Info (12134): Parameter "LPM_WIDTHB" = "8"
+    Info (12134): Parameter "LPM_WIDTHP" = "18"
+    Info (12134): Parameter "LPM_WIDTHR" = "18"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "6"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_10t.tdf
+    Info (12023): Found entity 1: mult_10t
+Warning (13034): The following nodes have both tri-state and non-tri-state drivers
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO_0[0]" and its non-tri-state driver.
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO_0[1]" and its non-tri-state driver.
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO_0[2]" and its non-tri-state driver.
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO_0[3]" and its non-tri-state driver.
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO_0[4]" and its non-tri-state driver.
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO_0[6]" and its non-tri-state driver.
+Warning (13039): The following bidir pins have no drivers
+    Warning (13040): Bidir "GPIO_0[5]" has no driver
+    Warning (13040): Bidir "GPIO_0[7]" has no driver
+    Warning (13040): Bidir "GPIO_0[8]" has no driver
+    Warning (13040): Bidir "GPIO_0[9]" has no driver
+    Warning (13040): Bidir "GPIO_0[10]" has no driver
+    Warning (13040): Bidir "GPIO_0[11]" has no driver
+    Warning (13040): Bidir "GPIO_0[12]" has no driver
+    Warning (13040): Bidir "GPIO_0[13]" has no driver
+    Warning (13040): Bidir "GPIO_0[14]" has no driver
+    Warning (13040): Bidir "GPIO_0[15]" has no driver
+    Warning (13040): Bidir "GPIO_0[16]" has no driver
+    Warning (13040): Bidir "GPIO_0[17]" has no driver
+    Warning (13040): Bidir "GPIO_0[18]" has no driver
+    Warning (13040): Bidir "GPIO_0[19]" has no driver
+    Warning (13040): Bidir "GPIO_0[20]" has no driver
+    Warning (13040): Bidir "GPIO_0[21]" has no driver
+    Warning (13040): Bidir "GPIO_0[22]" has no driver
+    Warning (13040): Bidir "GPIO_0[23]" has no driver
+    Warning (13040): Bidir "GPIO_0[24]" has no driver
+    Warning (13040): Bidir "GPIO_0[25]" has no driver
+    Warning (13040): Bidir "GPIO_0[26]" has no driver
+    Warning (13040): Bidir "GPIO_0[27]" has no driver
+    Warning (13040): Bidir "GPIO_0[28]" has no driver
+    Warning (13040): Bidir "GPIO_0[29]" has no driver
+    Warning (13040): Bidir "GPIO_0[30]" has no driver
+    Warning (13040): Bidir "GPIO_0[31]" has no driver
+    Warning (13040): Bidir "GPIO_0[32]" has no driver
+    Warning (13040): Bidir "GPIO_0[33]" has no driver
+    Warning (13040): Bidir "GPIO_0[34]" has no driver
+    Warning (13040): Bidir "GPIO_0[35]" has no driver
+Info (13000): Registers with preset signals will power-up high
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13009): TRI or OPNDRN buffers permanently enabled
+    Warning (13010): Node "GPIO_0[0]~synth"
+    Warning (13010): Node "GPIO_0[1]~synth"
+    Warning (13010): Node "GPIO_0[2]~synth"
+    Warning (13010): Node "GPIO_0[3]~synth"
+    Warning (13010): Node "GPIO_0[4]~synth"
+    Warning (13010): Node "GPIO_0[6]~synth"
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "LEDR[3]" is stuck at GND
+    Warning (13410): Pin "LEDR[4]" is stuck at GND
+    Warning (13410): Pin "LEDR[5]" is stuck at GND
+    Warning (13410): Pin "LEDR[6]" is stuck at GND
+    Warning (13410): Pin "LEDR[7]" is stuck at GND
+    Warning (13410): Pin "LEDR[8]" is stuck at GND
+    Warning (13410): Pin "LEDR[9]" is stuck at GND
+    Warning (13410): Pin "LEDR[10]" is stuck at GND
+    Warning (13410): Pin "LEDR[11]" is stuck at GND
+    Warning (13410): Pin "LEDR[12]" is stuck at GND
+    Warning (13410): Pin "LEDR[13]" is stuck at GND
+    Warning (13410): Pin "LEDR[14]" is stuck at GND
+    Warning (13410): Pin "LEDR[15]" is stuck at GND
+    Warning (13410): Pin "LEDR[16]" is stuck at GND
+    Warning (13410): Pin "LEDR[17]" is stuck at GND
+    Warning (13410): Pin "HEX1[1]" is stuck at GND
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 2 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "KEY[2]"
+    Warning (15610): No output dependent on input pin "KEY[3]"
+Info (21057): Implemented 16872 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 5 input pins
+    Info (21059): Implemented 33 output pins
+    Info (21060): Implemented 36 bidirectional pins
+    Info (21061): Implemented 16794 logic cells
+    Info (21062): Implemented 4 DSP elements
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 69 warnings
+    Info: Peak virtual memory: 4804 megabytes
+    Info: Processing ended: Mon Dec 07 12:25:06 2026
+    Info: Elapsed time: 00:05:35
+    Info: Total CPU time (on all processors): 00:05:32
+
+
